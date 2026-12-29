@@ -1,0 +1,58 @@
+{
+  "format_version": 1,
+  "products": [
+    {
+      "product_id": "P001",
+      "name": "Mineral Water",
+      "category": "Beverages",
+      "cost_price": 3000,
+      "selling_price": 5000,
+      "stock": 7
+    },
+    {
+      "product_id": "P002",
+      "name": "Coffee",
+      "category": "Beverages",
+      "cost_price": 5000,
+      "selling_price": 8000,
+      "stock": 2
+    },
+    {
+      "product_id": "P003",
+      "name": "Biscuits",
+      "category": "Snacks",
+      "cost_price": 2000,
+      "selling_price": 4000,
+      "stock": 0
+    }
+  ],
+  "sales": [
+    {
+      "sale_id": "S0001",
+      "product_id": "P001",
+      "product_name": "Mineral Water",
+      "quantity": 3,
+      "unit_price": 5000,
+      "unit_cost": 3000,
+      "date": "2026-12-27T00:37:28+07:00"
+    },
+    {
+      "sale_id": "S0002",
+      "product_id": "P002",
+      "product_name": "Coffee",
+      "quantity": 2,
+      "unit_price": 8000,
+      "unit_cost": 5000,
+      "date": "2026-12-27T01:12:30+07:00"
+    },
+    {
+      "sale_id": "S0003",
+      "product_id": "P003",
+      "product_name": "Biscuits",
+      "quantity": 2,
+      "unit_price": 4000,
+      "unit_cost": 2000,
+      "date": "2026-12-27T01:14:34+07:00"
+    }
+  ]
+}
