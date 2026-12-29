@@ -1,9 +1,10 @@
-from datetime import datetime
 import re
 
+from transaction import Transaction
 
-class Sale:
-    """Keep a snapshot of the product and prices used for a sale."""
+
+class Sale(Transaction):
+    """Extend a transaction with product details and gross profit."""
 
     def __init__(self, sale_id, product_id, product_name, quantity,
                  unit_price, unit_cost, date=None):
@@ -14,42 +15,26 @@ class Sale:
         if not re.fullmatch(r"S[0-9]{4,}", sale_id):
             raise ValueError("Invalid sale ID.")
 
-        for value, minimum, name in (
-            (quantity, 1, "Quantity"),
-            (unit_price, 1, "Unit price"),
-            (unit_cost, 0, "Unit cost"),
-        ):
-            if type(value) is not int or value < minimum:
-                raise ValueError(
-                    f"{name} must be a whole number of at least {minimum}."
-                )
-
-        if date is None:
-            date = datetime.now().astimezone().isoformat(
-                timespec="seconds"
+        if type(unit_cost) is not int or unit_cost < 0:
+            raise ValueError(
+                "Unit cost must be a whole number of at least 0."
             )
 
-        if not isinstance(date, str):
-            raise ValueError("Invalid sale date.")
+        # Reuse the parent's validation, date handling and total method.
+        super().__init__(quantity, unit_price, date)
 
-        if datetime.fromisoformat(date).utcoffset() is None:
-            raise ValueError("Sale date must include a time zone.")
-
+        # Snapshot the product details and cost at the time of the sale.
         self.sale_id = sale_id
         self.product_id = product_id.strip().upper()
         self.product_name = product_name.strip()
-        self.quantity = quantity
-        self.unit_price = unit_price
         self.unit_cost = unit_cost
-        self.date = date
-
-    def calculate_total(self):
-        return self.quantity * self.unit_price
 
     def calculate_profit(self):
+        """Return gross profit before other business expenses."""
         return self.quantity * (self.unit_price - self.unit_cost)
 
     def to_dict(self):
+        """Preserve the existing JSON format for saved sales."""
         return {
             "sale_id": self.sale_id,
             "product_id": self.product_id,
@@ -88,6 +73,7 @@ class SalesManager:
         ) + 1
 
     def record_sale(self, product_id, quantity):
+        """Record a sale only after the stock update succeeds."""
         product = self._inventory.find_product(product_id)
 
         if product is None:
@@ -109,4 +95,5 @@ class SalesManager:
         return sale
 
     def view_sales(self):
+        """Return a copy of the sales list."""
         return list(self._sales)

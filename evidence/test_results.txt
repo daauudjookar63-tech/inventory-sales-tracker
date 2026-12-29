@@ -1,0 +1,31 @@
+test_01_stock_updates (test_system.SystemTests.test_01_stock_updates) ... ok
+test_02_invalid_product_details (test_system.SystemTests.test_02_invalid_product_details) ... ok
+test_03_invalid_stock_updates (test_system.SystemTests.test_03_invalid_stock_updates) ... ok
+test_04_duplicate_product (test_system.SystemTests.test_04_duplicate_product) ... ok
+test_05_product_search (test_system.SystemTests.test_05_product_search) ... ok
+test_06_low_stock (test_system.SystemTests.test_06_low_stock) ... ok
+test_07_valid_sale (test_system.SystemTests.test_07_valid_sale) ... ok
+test_08_rejected_sale_changes_nothing (test_system.SystemTests.test_08_rejected_sale_changes_nothing) ... ok
+test_09_historical_prices (test_system.SystemTests.test_09_historical_prices) ... ok
+test_10_unique_sale_ids (test_system.SystemTests.test_10_unique_sale_ids) ... ok
+test_11_missing_data_file (test_system.SystemTests.test_11_missing_data_file) ... ok
+test_12_save_and_reload (test_system.SystemTests.test_12_save_and_reload) ... ok
+test_13_sale_id_after_reload (test_system.SystemTests.test_13_sale_id_after_reload) ... ok
+test_14_damaged_file_is_preserved (test_system.SystemTests.test_14_damaged_file_is_preserved) ... ok
+test_15_invalid_saved_records (test_system.SystemTests.test_15_invalid_saved_records) ... ok
+test_16_failed_save_preserves_old_file (test_system.SystemTests.test_16_failed_save_preserves_old_file) ... ok
+test_17_empty_analytics (test_system.SystemTests.test_17_empty_analytics) ... ok
+test_18_sales_summary_and_ranking (test_system.SystemTests.test_18_sales_summary_and_ranking) ... ok
+test_19_repeated_product_sales (test_system.SystemTests.test_19_repeated_product_sales) ... ok
+test_20_chart_generation (test_system.SystemTests.test_20_chart_generation) ... ok
+test_dates_preserved_or_generated_with_timezone (test_inheritance.InheritanceTests.test_dates_preserved_or_generated_with_timezone) ... ok
+test_existing_saved_format_round_trip (test_inheritance.InheritanceTests.test_existing_saved_format_round_trip) ... ok
+test_failed_sale_does_not_use_an_id (test_inheritance.InheritanceTests.test_failed_sale_does_not_use_an_id) ... ok
+test_invalid_inherited_fields_rejected (test_inheritance.InheritanceTests.test_invalid_inherited_fields_rejected) ... ok
+test_invalid_sale_fields_rejected (test_inheritance.InheritanceTests.test_invalid_sale_fields_rejected) ... ok
+test_sale_inherits_total_and_adds_profit (test_inheritance.InheritanceTests.test_sale_inherits_total_and_adds_profit) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.314s
+
+OK
