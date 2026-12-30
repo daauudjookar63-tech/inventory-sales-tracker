@@ -199,3 +199,9 @@ The recorded output is available in:
 ## Current Scope
 
 This is a single-user command-line coursework application using local JSON storage. Concurrent use by multiple users is outside its current scope.
+
+## Final Project Report
+
+[Inventory and Sales Tracker — Final Project Report (PDF)](https://drive.google.com/file/d/1AbLGhZAQ8TGPj0Y3MGh1tJjEiN2rPoms/view)
+
+The report covers the project specification, class and activity diagrams, implementation, test evidence, reflection, references, and AI use declaration.
